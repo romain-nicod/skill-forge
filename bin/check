@@ -67,6 +67,21 @@ JS.each do |file|
   File.read(file, encoding: "UTF-8").scan(/\bfrom\s+['"](\.[^'"]+)['"]/) { |(ref)| check_ref.call(file, ref) }
 end
 
+# 5. Every script parses (site-ai-gmented-v2#410) --------------------------
+# A straight apostrophe in a French string once ended its literal and broke
+# js/i18n.js while checks 1 to 4 stayed green. node --check parses without
+# running; the scripts are ES modules, which Node 22 detects on its own.
+require "open3"
+node = ENV.fetch("PATH", "").split(File::PATH_SEPARATOR).map { |dir| File.join(dir, "node") }.find { |p| File.executable?(p) }
+if node.nil?
+  errors << "node not found: check 5 (every script parses) cannot run"
+else
+  (JS + Dir.glob(ROOT.join("bin/*.mjs").to_s).sort).each do |file|
+    out, status = Open3.capture2e(node, "--check", file)
+    errors << "#{rel[file]}: does not parse: #{out.lines.grep(/Error/).first&.strip}" unless status.success?
+  end
+end
+
 if errors.empty?
   puts "bin/check: OK (#{HTML.size} pages, #{CSS.size} stylesheet, #{JS.size} scripts)"
 else
