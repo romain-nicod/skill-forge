@@ -54,7 +54,7 @@ const STRINGS = {
     'footer.accessibility': 'Accessibilité',
     'hero.service': 'Un service de',
     'home.intro':
-      'Le Skill Forge transforme votre contexte projet en outils opérationnels : répondez une fois à un court questionnaire (~5 min), et repartez avec un skill Claude prêt à installer — comptes-rendus qui captent les décisions et les non-dits, coach de réunion, extraction de backlog, étude de marché d'une idée. Aucun compte, aucune clé API : tout est généré dans votre navigateur.',
+      'Le Skill Forge transforme votre contexte projet en outils opérationnels : répondez une fois à un court questionnaire (~5 min), et repartez avec un skill Claude prêt à installer — comptes-rendus qui captent les décisions et les non-dits, coach de réunion, extraction de backlog, étude de marché d’une idée. Aucun compte, aucune clé API : tout est généré dans votre navigateur.',
     'more.label': 'Skills complémentaires',
     'more.title': 'Il manque un skill à votre forge ?',
     'more.text':
