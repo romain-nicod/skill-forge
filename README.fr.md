@@ -77,7 +77,7 @@ skills/
     meta-prompt.fr.md / .en.md   Template du méga-prompt (mode hybride)
 ```
 
-**Ajouter un skill au catalogue** = créer un dossier `skills/<id>/` (manifest + templates) et ajouter une entrée dans `skills/catalog.json`. Aucun changement de code : le wizard est entièrement piloté par le manifest.
+**Ajouter un skill au catalogue** = créer un dossier `skills/<id>/` (manifest + templates) et ajouter une entrée dans `skills/catalog.json`. Le wizard est piloté par le manifest ; la seule ligne de code est le pictogramme de la carte : une clé dans `MARK_BY_SKILL` (`js/home.js`), et un nouveau pictogramme dans `js/pixel-marks.js` si aucun ne convient (sans elle, la carte prend en silence celui des comptes-rendus). Lancer ensuite `node bin/render-check.mjs`.
 
 ## Design & intégration AI-GMENTED.pm
 
@@ -99,5 +99,6 @@ son ID correspond au `SITE_ID` de `js/analytics.js` (2 par défaut).
 - [x] Fusionner le skill `meeting-minutes` original de l'auteur dans les templates (v3.7 — méthodologie généralisée : test d'autorité des décisions, grille risque/hypothèse/dépendance, test d'admission backlog, passe de consolidation par sujet, filtre de contenu sensible, vérification post-production, briefing privé avec angles morts et auto-analyse)
 - [x] Coach de réunion (briefing privé jamais diffusé : angles morts, lecture politique, auto-analyse, dynamique de parole, décisions qui traînent, rituels)
 - [x] Extraction de backlog (user stories depuis transcripts — méthodologie fusionnée : familles de signaux, règle du besoin-sans-solution, déduplication, test INVEST)
+- [x] Étude de marché d'une idée (passe produit en sept angles, passe créative, verdict abandonner, recadrer ou construire, hygiène des chiffres). Based on Claude PM Skills by Romain Nicod (https://github.com/romain-nicod/claude-pm-skills), licensed under CC BY 4.0 — skill `product-idea-audit` au commit `f3a3958`, adaptée (questionnaire, références intégrées, traduction française)
 - [ ] Débrief candidat (fiches d'évaluation comparables)
 - [ ] Partage d'une configuration via lien
