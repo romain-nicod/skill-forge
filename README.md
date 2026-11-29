@@ -41,31 +41,18 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Deploying to GitHub Pages
+## Deployment
 
-The `.github/workflows/pages.yml` workflow publishes the site on every push to
-`main`. One manual step is needed: in the repository's **Settings → Pages**,
-choose **Source: GitHub Actions**.
+Skill Forge is not deployed from this repository. The AI-GMENTED.pm site
+(`romain-nicod/site-ai-gmented-v2`) vendors a commit of this repository into
+its own `vendor/skill-forge/` with `bin/forge-vendor update` and serves it on
+the forge host (its ADR 0013). A merge here changes nothing in production until
+the site vendors the new commit and deploys.
 
-## Deploying to Infomaniak, or any FTP host
-
-The `.github/workflows/deploy-infomaniak.yml` workflow pushes the site over FTPS
-on every push to `main`, as soon as three secrets are set in **Settings →
-Secrets and variables → Actions**:
-
-| Secret | Value |
-|---|---|
-| `INFOMANIAK_FTP_HOST` | FTP host (e.g. `xxxxx.ftp.infomaniak.com`, found under Manager → Web Hosting → FTP/SSH) |
-| `INFOMANIAK_FTP_USER` | FTP user |
-| `INFOMANIAK_FTP_PASSWORD` | FTP password |
-
-You also need the **variable** `INFOMANIAK_SERVER_DIR` (the *Variables* tab):
-the target directory, for example `/` for an FTP account restricted to the
-site's folder, or `/sites/forge.example.com/`. **There is deliberately no
-default directory**: until the secrets and the variable are set, the job is
-skipped, so an existing site cannot be overwritten by accident. Create a
-dedicated FTP account restricted to the subdomain's folder. Since the site is
-fully static, dragging the files into the Manager's web FTP works too.
+This repository therefore has no deployment workflow: the former GitHub Pages
+and Infomaniak FTP workflows were removed (site issue #416), because a push to
+`main` would have published a second copy of the forge and overwritten an FTP
+folder the forge no longer uses.
 
 ## Installing a generated skill
 

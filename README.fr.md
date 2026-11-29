@@ -31,22 +31,18 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
 ```
 
-## Déployer sur GitHub Pages
+## Déploiement
 
-Le workflow `.github/workflows/pages.yml` publie le site à chaque push sur `main`.
-Une seule action manuelle est nécessaire : dans **Settings → Pages** du repo, choisir **Source : GitHub Actions**.
+Skill Forge ne se déploie pas depuis ce dépôt. Le site AI-GMENTED.pm
+(`romain-nicod/site-ai-gmented-v2`) copie un commit de ce dépôt dans son propre
+`vendor/skill-forge/` avec `bin/forge-vendor update` et le sert sur l'hôte du
+forge (son ADR 0013). Une fusion ici ne change rien en production tant que le
+site n'a pas copié le nouveau commit et déployé.
 
-## Déployer sur Infomaniak (ou tout hébergement FTP)
-
-Le workflow `.github/workflows/deploy-infomaniak.yml` pousse le site par FTPS à chaque push sur `main`, dès que trois secrets sont configurés dans **Settings → Secrets and variables → Actions** :
-
-| Secret | Valeur |
-|--------|--------|
-| `INFOMANIAK_FTP_HOST` | hôte FTP (ex. `xxxxx.ftp.infomaniak.com`, visible dans Manager → Hébergement Web → FTP/SSH) |
-| `INFOMANIAK_FTP_USER` | utilisateur FTP |
-| `INFOMANIAK_FTP_PASSWORD` | mot de passe FTP |
-
-Il faut aussi définir la **variable** `INFOMANIAK_SERVER_DIR` (onglet *Variables*) : le dossier cible, ex. `/` pour un compte FTP restreint au dossier du site, ou `/sites/forge.example.com/`. **Il n'y a volontairement aucun dossier par défaut** : tant que les secrets et la variable ne sont pas définis, le job est ignoré — impossible d'écraser un site existant par accident. Recommandation : créez un compte FTP dédié, restreint au dossier du sous-domaine. Le site étant 100 % statique, un simple glisser-déposer des fichiers dans le Web FTP du Manager fonctionne aussi.
+Ce dépôt n'a donc aucun workflow de déploiement : les anciens workflows GitHub
+Pages et FTP Infomaniak ont été retirés (ticket #416 du site), car un push sur
+`main` aurait publié une seconde copie du forge et écrasé un dossier FTP que le
+forge n'utilise plus.
 
 ## Installer un skill généré
 
