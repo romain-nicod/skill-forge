@@ -1,7 +1,7 @@
 {
   "id": "product-idea-audit",
   "name": {
-    "fr": "Étude de marché d’une idée",
+    "fr": "Étude de marché d'une idée",
     "en": "Market study of an idea"
   },
   "steps": [
@@ -116,7 +116,7 @@
             "en": "Competitors you already know"
           },
           "placeholder": {
-            "fr": "un par ligne, avec leur adresse si vous l’avez",
+            "fr": "un par ligne, avec leur adresse si vous l'avez",
             "en": "one per line, with their address if you have it"
           }
         },
@@ -147,7 +147,7 @@
         "en": "The method"
       },
       "intro": {
-        "fr": "La passe produit (sept questions que l’idée doit survivre) a toujours lieu. Choisissez comment chercher les faits et ce qui s’y ajoute.",
+        "fr": "La passe produit (sept questions que l'idée doit survivre) a toujours lieu. Choisissez comment chercher les faits et ce qui s'y ajoute.",
         "en": "The product pass (seven questions the idea must survive) always runs. Choose how the facts are gathered and what comes on top."
       },
       "questions": [
@@ -168,14 +168,14 @@
               "value": "web",
               "default": true,
               "label": {
-                "fr": "Recherche web, une source après l’autre",
+                "fr": "Recherche web, une source après l'autre",
                 "en": "Web search, one source after another"
               }
             },
             {
               "value": "agents",
               "label": {
-                "fr": "Agents de recherche en parallèle (Claude Code) : plus rapide, mais une rafale de demandes d’autorisation",
+                "fr": "Agents de recherche en parallèle (Claude Code) : plus rapide, mais une rafale de demandes d'autorisation",
                 "en": "Parallel research agents (Claude Code): faster, but a burst of permission prompts"
               }
             },
@@ -202,7 +202,7 @@
               "value": "creative",
               "default": true,
               "label": {
-                "fr": "Passe créative : retourner l’objet, l’utilisateur, le payeur, le déclencheur ; version 10x ; pivots",
+                "fr": "Passe créative : retourner l'objet, l'utilisateur, le payeur, le déclencheur ; version 10x ; pivots",
                 "en": "Creative pass: flip the object, the user, the payer, the trigger; 10x version; pivots"
               }
             },
@@ -217,7 +217,7 @@
             {
               "value": "pitch",
               "label": {
-                "fr": "La preuve en 90 secondes, si l’idée doit être présentée",
+                "fr": "La preuve en 90 secondes, si l'idée doit être présentée",
                 "en": "The 90-second proof, when the idea will be pitched"
               }
             }
@@ -259,7 +259,7 @@
             {
               "value": "source",
               "label": {
-                "fr": "La même que celle de l’idée",
+                "fr": "La même que celle de l'idée",
                 "en": "Same as the idea"
               }
             }
