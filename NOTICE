@@ -18,12 +18,28 @@ not satisfy the licence.
 If you modify this work, say so, so that nobody attributes your changes to
 the original.
 
+FONTS
+-----
+The IBM Plex files in css/fonts/ are not covered by the licence above: they
+remain under the SIL Open Font License 1.1, see css/fonts/LICENSE-IBM-Plex.txt.
+
 SKILLS YOU GENERATE
 -------------------
 Skills generated through the Skill Forge interface, hosted at
 forge.ai-gmented.pm or run locally, belong to the person who generated them.
 Use, modify and share them freely, for any purpose, commercial use included.
 Attribution is appreciated and never required for those.
+
+ADAPTED SKILL
+-------------
+skills/product-idea-audit/ is adapted from Claude PM Skills by Romain Nicod
+(https://github.com/romain-nicod/claude-pm-skills), licensed under CC BY 4.0,
+skill product-idea-audit at commit f3a395895db48e8c2c1f8e84c67321d8b68d99d5:
+reworked into a questionnaire template, its two reference files inlined, and
+translated into French. The licensor of both works waives the credit for the
+skills generated from it, like every other generated skill (above); the
+template keeps the credit line and the source commit as provenance, which the
+person who generates a skill may keep or delete.
 
 TRADEMARKS
 ----------

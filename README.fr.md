@@ -5,7 +5,8 @@
 **Un service de [AI-GMENTED.pm](https://ai-gmented.pm)**, hébergé sur [forge.ai-gmented.pm](https://forge.ai-gmented.pm).
 
 **Licence** : [CC BY 4.0](LICENSE) pour l'ensemble du dépôt, templates de skills
-compris. Réutilisez, adaptez, vendez ce que vous en tirez, et gardez le crédit
+compris, sauf `css/fonts/` (IBM Plex), qui reste sous SIL Open Font License 1.1
+(`css/fonts/LICENSE-IBM-Plex.txt`). Réutilisez, adaptez, vendez ce que vous en tirez, et gardez le crédit
 visible. Les skills que **vous** générez vous appartiennent, usage commercial
 inclus, sans attribution requise. La marque AI-GMENTED reste réservée, ce qu'une
 licence de droit d'auteur ne couvre pas : voir [NOTICE](NOTICE).
@@ -30,22 +31,18 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
 ```
 
-## Déployer sur GitHub Pages
+## Déploiement
 
-Le workflow `.github/workflows/pages.yml` publie le site à chaque push sur `main`.
-Une seule action manuelle est nécessaire : dans **Settings → Pages** du repo, choisir **Source : GitHub Actions**.
+Skill Forge ne se déploie pas depuis ce dépôt. Le site AI-GMENTED.pm
+(`romain-nicod/site-ai-gmented-v2`) copie un commit de ce dépôt dans son propre
+`vendor/skill-forge/` avec `bin/forge-vendor update` et le sert sur l'hôte du
+forge (son ADR 0013). Une fusion ici ne change rien en production tant que le
+site n'a pas copié le nouveau commit et déployé.
 
-## Déployer sur Infomaniak (ou tout hébergement FTP)
-
-Le workflow `.github/workflows/deploy-infomaniak.yml` pousse le site par FTPS à chaque push sur `main`, dès que trois secrets sont configurés dans **Settings → Secrets and variables → Actions** :
-
-| Secret | Valeur |
-|--------|--------|
-| `INFOMANIAK_FTP_HOST` | hôte FTP (ex. `xxxxx.ftp.infomaniak.com`, visible dans Manager → Hébergement Web → FTP/SSH) |
-| `INFOMANIAK_FTP_USER` | utilisateur FTP |
-| `INFOMANIAK_FTP_PASSWORD` | mot de passe FTP |
-
-Il faut aussi définir la **variable** `INFOMANIAK_SERVER_DIR` (onglet *Variables*) : le dossier cible, ex. `/` pour un compte FTP restreint au dossier du site, ou `/sites/forge.example.com/`. **Il n'y a volontairement aucun dossier par défaut** : tant que les secrets et la variable ne sont pas définis, le job est ignoré — impossible d'écraser un site existant par accident. Recommandation : créez un compte FTP dédié, restreint au dossier du sous-domaine. Le site étant 100 % statique, un simple glisser-déposer des fichiers dans le Web FTP du Manager fonctionne aussi.
+Ce dépôt n'a donc aucun workflow de déploiement : les anciens workflows GitHub
+Pages et FTP Infomaniak ont été retirés (ticket #416 du site), car un push sur
+`main` aurait publié une seconde copie du forge et écrasé un dossier FTP que le
+forge n'utilise plus.
 
 ## Installer un skill généré
 
@@ -62,7 +59,8 @@ js/
   app.js                         Moteur du wizard (piloté par le manifest)
   template-engine.js             Mini-moteur {{var}} / {{#if}} / {{#each}}
   i18n.js                        Bascule FR/EN
-  theme.js                       Bascule light/dark (lune/soleil) + menu mobile
+  theme.js                       Bascule clair/sombre (?theme=, puis stockage local)
+  pixel-marks.js                 Marques 8 × 8 à l'encre, SVG en ligne
   contact.js                     Formulaire de contact (CSRF + AJAX, fallback mailto)
   output.js                      Copie + téléchargement .zip
   zip.js                         Écriture ZIP minimale (aucune dépendance)
@@ -75,11 +73,11 @@ skills/
     meta-prompt.fr.md / .en.md   Template du méga-prompt (mode hybride)
 ```
 
-**Ajouter un skill au catalogue** = créer un dossier `skills/<id>/` (manifest + templates) et ajouter une entrée dans `skills/catalog.json`. Aucun changement de code : le wizard est entièrement piloté par le manifest.
+**Ajouter un skill au catalogue** = créer un dossier `skills/<id>/` (manifest + templates) et ajouter une entrée dans `skills/catalog.json`. Le wizard est piloté par le manifest ; la seule ligne de code est le pictogramme de la carte : une clé dans `MARK_BY_SKILL` (`js/home.js`), et un nouveau pictogramme dans `js/pixel-marks.js` si aucun ne convient (sans elle, la carte prend en silence celui des comptes-rendus). Lancer ensuite `node bin/render-check.mjs`.
 
 ## Design & intégration AI-GMENTED.pm
 
-Le site reprend la charte graphique de [ai-gmented.pm](https://ai-gmented.pm) : accent orange `#C2661A`, system fonts, menu de navigation et footer du site maître. Le thème sombre (bouton lune/soleil, préférence mémorisée en localStorage) conserve l'accent orange pour les liens (`#E8853B`, éclairci pour le contraste AA).
+La Forge partage l'identité du site V2 de [ai-gmented.pm](https://ai-gmented.pm) : mêmes jetons papier et encre (aucun accent, l'orange a disparu), IBM Plex Sans et IBM Plex Mono auto-hébergées dans `css/fonts/`, même en-tête (Services, À propos, Skill Forge marqué comme page courante, EN | FR, bouton lune/soleil, « Réserver un appel ») et même pied de page, marques pixel 8 × 8 (`js/pixel-marks.js`) à la place des émojis. Le thème (bouton lune/soleil, mémorisé en localStorage, ou transmis par le site dans `?theme=`) est l'inversion du clair. Lancer `bin/check` avant une pull request : il échoue sur une couleur orange, un émoji dans le HTML, un lien vers une ancre de l'ancien accueil ou un fichier référencé absent.
 
 **Formulaire de contact** : il poste vers `/contact.php` (inclus dans le repo — même handler que le site maître : CSRF HMAC sans cookie, honeypot, rate limiting, envoi SMTP local Infomaniak). Il est déployé automatiquement avec le site ; sur GitHub Pages (pas de PHP), la page bascule automatiquement sur un lien e-mail direct. Durcissement recommandé : définir la variable d'environnement `CSRF_SECRET` côté serveur (sinon un secret dérivé du chemin d'installation est utilisé).
 
@@ -97,5 +95,6 @@ son ID correspond au `SITE_ID` de `js/analytics.js` (2 par défaut).
 - [x] Fusionner le skill `meeting-minutes` original de l'auteur dans les templates (v3.7 — méthodologie généralisée : test d'autorité des décisions, grille risque/hypothèse/dépendance, test d'admission backlog, passe de consolidation par sujet, filtre de contenu sensible, vérification post-production, briefing privé avec angles morts et auto-analyse)
 - [x] Coach de réunion (briefing privé jamais diffusé : angles morts, lecture politique, auto-analyse, dynamique de parole, décisions qui traînent, rituels)
 - [x] Extraction de backlog (user stories depuis transcripts — méthodologie fusionnée : familles de signaux, règle du besoin-sans-solution, déduplication, test INVEST)
+- [x] Étude de marché d'une idée (passe produit en sept angles, passe créative, verdict abandonner, recadrer ou construire, hygiène des chiffres). Based on Claude PM Skills by Romain Nicod (https://github.com/romain-nicod/claude-pm-skills), licensed under CC BY 4.0 — skill `product-idea-audit` au commit `f3a3958`, adaptée (questionnaire, références intégrées, traduction française)
 - [ ] Débrief candidat (fiches d'évaluation comparables)
 - [ ] Partage d'une configuration via lien
