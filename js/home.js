@@ -7,6 +7,7 @@ const MARK_BY_SKILL = {
   'meeting-minutes': 'minutes',
   'meeting-coach': 'target',
   'backlog-scanner': 'backlog',
+  'product-idea-audit': 'lens',
   'candidate-debrief': 'candidate',
 };
 
