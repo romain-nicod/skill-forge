@@ -99,8 +99,11 @@ skills/
 ```
 
 **Adding a skill to the catalogue** means creating a `skills/<id>/` directory
-(manifest plus templates) and adding an entry to `skills/catalog.json`. No code
-changes: the wizard is entirely manifest-driven.
+(manifest plus templates) and adding an entry to `skills/catalog.json`. The
+wizard is manifest-driven; the one line of code is the card's pixel mark: a key
+in `MARK_BY_SKILL` (`js/home.js`), and a new mark in `js/pixel-marks.js` if none
+fits (without it the card silently falls back to the minutes mark). Then run
+`node bin/render-check.mjs`.
 
 ## Design, and how it sits with AI-GMENTED.pm
 
@@ -147,5 +150,11 @@ which defaults to 2.
       decisions that keep slipping, and the rituals
 - [x] Backlog extraction: user stories from transcripts, with signal families,
       the need-without-solution rule, deduplication, and the INVEST test
+- [x] Market study of an idea: the product pass (seven lenses), the creative
+      pass and a kill, reframe or build verdict, with number hygiene. Based on
+      Claude PM Skills by Romain Nicod
+      (https://github.com/romain-nicod/claude-pm-skills), licensed under
+      CC BY 4.0, skill `product-idea-audit` at commit `f3a3958`, adapted
+      (questionnaire, references inlined, French translation)
 - [ ] Candidate debrief, producing comparable scorecards
 - [ ] Sharing a configuration through a link

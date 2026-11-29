@@ -40,6 +40,19 @@
       }
     },
     {
+      "id": "product-idea-audit",
+      "icon": "🔎",
+      "available": true,
+      "name": {
+        "fr": "Étude de marché",
+        "en": "Market study"
+      },
+      "description": {
+        "fr": "Confronte une idée produit au marché réel : problème chiffré, qui paie, qui occupe le terrain. Puis l'élargit, et tranche : abandonner, recadrer ou construire.",
+        "en": "Checks a product idea against the real market: the problem in numbers, who pays, who owns the field. Then expands it, and decides: kill, reframe or build."
+      }
+    },
+    {
       "id": "candidate-debrief",
       "icon": "🧑‍💼",
       "available": false,
