@@ -9,7 +9,7 @@ const STRINGS = {
     'home.error': 'Catalogue indisponible — rechargez la page.',
     'home.heroTitle': 'Des skills Claude taillés pour votre contexte',
     'home.heroSubtitle':
-      'Un bon skill embarque votre jargon, vos projets et vos enjeux. Conçu pour vos réunions récurrentes : répondez une fois à quelques questions, puis relancez simplement le skill à chaque réunion — vos réponses ne quittent jamais votre navigateur.',
+      'Un bon skill embarque votre jargon, vos projets et vos enjeux. Répondez une fois à quelques questions, puis relancez simplement le skill chaque fois que vous en avez besoin — vos réponses ne quittent jamais votre navigateur.',
     'home.available': 'Disponible',
     'home.soon': 'Bientôt',
     'card.customize': 'Personnaliser',
@@ -23,7 +23,7 @@ const STRINGS = {
     'wizard.privacy':
       'Confidentialité : tout se passe dans votre navigateur. Aucune réponse n’est envoyée à un serveur.',
     'wizard.onceNote':
-      'Un investissement unique : ces quelques étapes (~5 min) configurent un skill fait pour vos réunions récurrentes. Vous répondez une fois — ensuite, à chaque réunion, vous lancez simplement le skill avec votre transcript.',
+      'Un investissement unique : ces quelques étapes (~5 min) configurent un skill fait pour votre contexte. Vous répondez une fois — ensuite, vous lancez simplement le skill sur ce que vous lui apportez.',
     'wizard.notFound': 'Skill introuvable. Retournez au catalogue.',
     'out.title': 'Votre skill est prêt',
     'out.subtitle': 'Deux façons de l’utiliser — choisissez celle qui vous convient.',
@@ -41,7 +41,7 @@ const STRINGS = {
     'out.installClaudeAi': 'Sur claude.ai',
     'out.installClaudeAi1': 'Ouvrez Paramètres → Capacités → Skills.',
     'out.installClaudeAi2': 'Cliquez sur « Téléverser un skill » et sélectionnez le .zip téléchargé.',
-    'out.installClaudeAi3': 'Activez le skill : Claude l’utilisera dès que vous fournirez un transcript.',
+    'out.installClaudeAi3': 'Activez le skill : Claude l’utilisera dès que votre demande correspond à sa description.',
     'out.installClaudeCode': 'Dans Claude Code',
     'out.installClaudeCode1': 'Créez le dossier {0}.',
     'out.installClaudeCode2': 'Enregistrez-y le contenu sous le nom {0}.',
@@ -54,7 +54,7 @@ const STRINGS = {
     'footer.accessibility': 'Accessibilité',
     'hero.service': 'Un service de',
     'home.intro':
-      'Le Skill Forge transforme votre contexte projet en outils opérationnels : répondez une fois à un court questionnaire (~5 min), et repartez avec un skill Claude prêt à installer — comptes-rendus qui captent les décisions et les non-dits, coach de réunion, extraction de backlog. Aucun compte, aucune clé API : tout est généré dans votre navigateur.',
+      'Le Skill Forge transforme votre contexte projet en outils opérationnels : répondez une fois à un court questionnaire (~5 min), et repartez avec un skill Claude prêt à installer — comptes-rendus qui captent les décisions et les non-dits, coach de réunion, extraction de backlog, étude de marché d'une idée. Aucun compte, aucune clé API : tout est généré dans votre navigateur.',
     'more.label': 'Skills complémentaires',
     'more.title': 'Il manque un skill à votre forge ?',
     'more.text':
@@ -89,7 +89,7 @@ const STRINGS = {
     'home.error': 'Catalog unavailable — please reload.',
     'home.heroTitle': 'Claude skills tailored to your context',
     'home.heroSubtitle':
-      'A good skill carries your jargon, your projects and your stakes. Built for your recurring meetings: answer a few questions once, then simply run the skill at every meeting — your answers never leave your browser.',
+      'A good skill carries your jargon, your projects and your stakes. Answer a few questions once, then simply run the skill whenever you need it — your answers never leave your browser.',
     'home.available': 'Available',
     'home.soon': 'Coming soon',
     'card.customize': 'Customize',
@@ -103,7 +103,7 @@ const STRINGS = {
     'wizard.privacy':
       'Privacy: everything happens in your browser. No answer is ever sent to a server.',
     'wizard.onceNote':
-      'A one-time investment: these few steps (~5 min) configure a skill built for your recurring meetings. You answer once — then, at every meeting, you simply run the skill with your transcript.',
+      'A one-time investment: these few steps (~5 min) configure a skill built for your context. You answer once — then you simply run the skill on whatever you bring it.',
     'wizard.notFound': 'Skill not found. Go back to the catalog.',
     'out.title': 'Your skill is ready',
     'out.subtitle': 'Two ways to use it — pick the one that suits you.',
@@ -121,7 +121,7 @@ const STRINGS = {
     'out.installClaudeAi': 'On claude.ai',
     'out.installClaudeAi1': 'Open Settings → Capabilities → Skills.',
     'out.installClaudeAi2': 'Click “Upload skill” and select the downloaded .zip.',
-    'out.installClaudeAi3': 'Enable the skill: Claude will use it whenever you provide a transcript.',
+    'out.installClaudeAi3': 'Enable the skill: Claude will use it whenever your request matches its description.',
     'out.installClaudeCode': 'In Claude Code',
     'out.installClaudeCode1': 'Create the folder {0}.',
     'out.installClaudeCode2': 'Save the content there as {0}.',
@@ -134,7 +134,7 @@ const STRINGS = {
     'footer.accessibility': 'Accessibility',
     'hero.service': 'A service by',
     'home.intro':
-      'The Skill Forge turns your project context into working tools: answer a short questionnaire once (~5 min) and walk away with a ready-to-install Claude skill — meeting minutes that capture decisions and what was left unsaid, a meeting coach, backlog extraction. No account, no API key: everything is generated in your browser.',
+      'The Skill Forge turns your project context into working tools: answer a short questionnaire once (~5 min) and walk away with a ready-to-install Claude skill — meeting minutes that capture decisions and what was left unsaid, a meeting coach, backlog extraction, a market study of an idea. No account, no API key: everything is generated in your browser.',
     'more.label': 'Complementary skills',
     'more.title': 'Missing a skill in your forge?',
     'more.text':
