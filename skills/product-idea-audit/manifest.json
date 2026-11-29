@@ -1,0 +1,301 @@
+{
+  "id": "product-idea-audit",
+  "name": {
+    "fr": "Étude de marché d'une idée",
+    "en": "Market study of an idea"
+  },
+  "steps": [
+    {
+      "id": "context",
+      "title": {
+        "fr": "Votre contexte",
+        "en": "Your context"
+      },
+      "intro": {
+        "fr": "Ces informations permettent au skill de juger une idée depuis votre position : qui vous êtes, sur quel marché, pour quels clients.",
+        "en": "This information lets the skill judge an idea from where you stand: who you are, which market, which customers."
+      },
+      "questions": [
+        {
+          "id": "organization",
+          "variable": "organization",
+          "type": "text",
+          "label": {
+            "fr": "Votre organisation ou équipe",
+            "en": "Your organization or team"
+          },
+          "placeholder": {
+            "fr": "ex. Studio produit, Acme Corp",
+            "en": "e.g. Product studio, Acme Corp"
+          }
+        },
+        {
+          "id": "user_role",
+          "variable": "user_role",
+          "type": "text",
+          "optional": true,
+          "label": {
+            "fr": "Votre rôle",
+            "en": "Your role"
+          },
+          "placeholder": {
+            "fr": "ex. fondatrice, product manager, responsable innovation",
+            "en": "e.g. founder, product manager, head of innovation"
+          }
+        },
+        {
+          "id": "domain",
+          "variable": "domain",
+          "type": "text",
+          "optional": true,
+          "label": {
+            "fr": "Votre domaine métier",
+            "en": "Your business domain"
+          },
+          "placeholder": {
+            "fr": "ex. assurance, logistique, éducation…",
+            "en": "e.g. insurance, logistics, education…"
+          }
+        },
+        {
+          "id": "market",
+          "variable": "market",
+          "type": "textarea",
+          "optional": true,
+          "label": {
+            "fr": "Marché visé",
+            "en": "Target market"
+          },
+          "help": {
+            "fr": "Zone, segment et type de client : la recherche cherchera des concurrents et des chiffres sur ce marché-là.",
+            "en": "Region, segment and type of customer: the research looks for competitors and figures in that market."
+          },
+          "placeholder": {
+            "fr": "PME françaises de 10 à 250 salariés\nB2B, vente directe",
+            "en": "EU mid-size companies, 10 to 250 staff\nB2B, direct sales"
+          }
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": {
+        "fr": "Le terrain",
+        "en": "The field"
+      },
+      "intro": {
+        "fr": "Ce que vous savez déjà du terrain. Tout est facultatif : le skill le vérifiera de toute façon, sans le tenir pour acquis.",
+        "en": "What you already know about the field. Everything is optional: the skill checks it anyway and never takes it for granted."
+      },
+      "questions": [
+        {
+          "id": "platforms",
+          "variable": "platforms",
+          "type": "textarea",
+          "optional": true,
+          "label": {
+            "fr": "Plateformes que vos utilisateurs paient déjà",
+            "en": "Platforms your users already pay for"
+          },
+          "help": {
+            "fr": "Leurs fonctions natives sont le concurrent le plus souvent oublié : le skill les examinera en premier.",
+            "en": "Their native features are the most often forgotten competitor: the skill examines them first."
+          },
+          "placeholder": {
+            "fr": "Microsoft 365\nNotion\nSalesforce",
+            "en": "Microsoft 365\nNotion\nSalesforce"
+          }
+        },
+        {
+          "id": "competitors",
+          "variable": "competitors",
+          "type": "textarea",
+          "optional": true,
+          "label": {
+            "fr": "Concurrents que vous connaissez déjà",
+            "en": "Competitors you already know"
+          },
+          "placeholder": {
+            "fr": "un par ligne, avec leur adresse si vous l’avez",
+            "en": "one per line, with their address if you have it"
+          }
+        },
+        {
+          "id": "v1_budget",
+          "variable": "v1_budget",
+          "type": "text",
+          "optional": true,
+          "label": {
+            "fr": "Temps et moyens pour une première version",
+            "en": "Time and means for a first version"
+          },
+          "help": {
+            "fr": "Sert à borner la v1 : ce qui sort, ce qui ne sort pas.",
+            "en": "Used to bound the v1: what ships, what does not."
+          },
+          "placeholder": {
+            "fr": "ex. six semaines à deux personnes",
+            "en": "e.g. six weeks, two people"
+          }
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": {
+        "fr": "La méthode",
+        "en": "The method"
+      },
+      "intro": {
+        "fr": "La passe produit (sept questions que l'idée doit survivre) a toujours lieu. Choisissez comment chercher les faits et ce qui s'y ajoute.",
+        "en": "The product pass (seven questions the idea must survive) always runs. Choose how the facts are gathered and what comes on top."
+      },
+      "questions": [
+        {
+          "id": "research_mode",
+          "variable": "research_mode",
+          "type": "select",
+          "label": {
+            "fr": "Comment Claude cherche-t-il les faits ?",
+            "en": "How does Claude gather the facts?"
+          },
+          "help": {
+            "fr": "Sans accès au web, chaque affirmation de marché sera marquée « à vérifier » : une étude de marché ne se fait pas de mémoire.",
+            "en": "Without web access, every market claim is marked “to verify”: a market study is never written from memory."
+          },
+          "options": [
+            {
+              "value": "web",
+              "default": true,
+              "label": {
+                "fr": "Recherche web, une source après l’autre",
+                "en": "Web search, one source after another"
+              }
+            },
+            {
+              "value": "agents",
+              "label": {
+                "fr": "Agents de recherche en parallèle (Claude Code) : plus rapide, mais une rafale de demandes d'autorisation",
+                "en": "Parallel research agents (Claude Code): faster, but a burst of permission prompts"
+              }
+            },
+            {
+              "value": "provided",
+              "label": {
+                "fr": "Seulement les documents que je fournis",
+                "en": "Only the documents I provide"
+              }
+            }
+          ]
+        },
+        {
+          "id": "passes",
+          "variable": "passes",
+          "type": "multiselect",
+          "optional": true,
+          "label": {
+            "fr": "À ajouter à la passe produit",
+            "en": "On top of the product pass"
+          },
+          "options": [
+            {
+              "value": "creative",
+              "default": true,
+              "label": {
+                "fr": "Passe créative : retourner l'objet, l'utilisateur, le payeur, le déclencheur ; version 10x ; pivots",
+                "en": "Creative pass: flip the object, the user, the payer, the trigger; 10x version; pivots"
+              }
+            },
+            {
+              "value": "compare",
+              "default": true,
+              "label": {
+                "fr": "Comparer plusieurs idées côte à côte, et chercher le produit commun",
+                "en": "Compare several ideas side by side, and look for the common product"
+              }
+            },
+            {
+              "value": "pitch",
+              "label": {
+                "fr": "La preuve en 90 secondes, si l'idée doit être présentée",
+                "en": "The 90-second proof, when the idea will be pitched"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "title": {
+        "fr": "Langue",
+        "en": "Language"
+      },
+      "questions": [
+        {
+          "id": "output_language",
+          "variable": "output_language",
+          "type": "select",
+          "label": {
+            "fr": "Langue des études produites",
+            "en": "Language of the produced studies"
+          },
+          "options": [
+            {
+              "value": "fr",
+              "default": true,
+              "label": {
+                "fr": "Français",
+                "en": "French"
+              }
+            },
+            {
+              "value": "en",
+              "label": {
+                "fr": "Anglais",
+                "en": "English"
+              }
+            },
+            {
+              "value": "source",
+              "label": {
+                "fr": "La même que celle de l'idée",
+                "en": "Same as the idea"
+              }
+            }
+          ]
+        },
+        {
+          "id": "skill_language",
+          "variable": "skill_language",
+          "type": "select",
+          "label": {
+            "fr": "Langue de rédaction du skill lui-même",
+            "en": "Language the skill itself is written in"
+          },
+          "help": {
+            "fr": "Les instructions en anglais sont souvent légèrement mieux suivies par Claude.",
+            "en": "English instructions are often followed slightly better by Claude."
+          },
+          "options": [
+            {
+              "value": "fr",
+              "default": true,
+              "label": {
+                "fr": "Français",
+                "en": "French"
+              }
+            },
+            {
+              "value": "en",
+              "label": {
+                "fr": "Anglais",
+                "en": "English"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
